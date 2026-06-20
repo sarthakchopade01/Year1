@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>2026 Progress Tracker</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+#boxes{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px;
+    justify-content:center;
+}
+.day{
+    width:90px;
+    border:1px solid #ccc;
+    padding:5px;
+    border-radius:8px;
+    font-size:12px;
+}
+.date{
+    display:block;
+    margin-top:5px;
+}
+</style>
+</head>
+<body>
+
+<h1>Year 2026 Tracker</h1>
+<h2 id="daysLeft"></h2>
+
+<div id="boxes"></div>
+
+<script>
+const startDate = new Date("2026-01-01");
+const endDate = new Date("2026-12-31");
+const today = new Date();
+
+const totalDays = 365;
+
+let passedDays = Math.floor(
+    (today - startDate) / (1000 * 60 * 60 * 24)
+);
+
+if (passedDays < 0) passedDays = 0;
+if (passedDays > totalDays) passedDays = totalDays;
+
+document.getElementById("daysLeft").innerText =
+"Remaining Days: " + (totalDays - passedDays);
+
+const container = document.getElementById("boxes");
+
+for(let i=0; i<totalDays; i++){
+
+    let currentDate = new Date(startDate);
+    currentDate.setDate(startDate.getDate() + i);
+
+    let box = document.createElement("div");
+    box.className = "day";
+
+    let check = document.createElement("input");
+    check.type = "checkbox";
+
+    if(i < passedDays){
+        check.checked = true;
+    }
+
+    let dateText = document.createElement("span");
+    dateText.className = "date";
+    dateText.innerText =
+        currentDate.toLocaleDateString("en-GB",{
+            day:"2-digit",
+            month:"short"
+        });
+
+    box.appendChild(check);
+    box.appendChild(dateText);
+
+    container.appendChild(box);
+}
+</script>
+
+</body>
+</html>
